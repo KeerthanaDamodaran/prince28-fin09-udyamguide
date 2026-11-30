@@ -625,3 +625,39 @@ The unit fixture did not override all the required dependencies.
 My `DocMeta` contract initially failed a unit test because I had accidentally removed the `summary` field. The test expected `summary` to be present, but Pydantic rejected the input. I added `summary` back with its length constraints (`min_length=20`, `max_length=300`) and reran the tests. All **93 tests passed**.
 
 Ruff also reported a formatting issue in `doc_meta.py`. I identified the required formatting command: `uv run ruff format .`.
+
+### D10 · Queue and worker
+
+- First run: **15 documents** queued. At approximately **46 seconds**: queued **8**, running **2**, done **5**, skipped **0**, failed **0**. Final result: done **14**, skipped **0**, failed **1**; **235 pages** processed.
+- Pace: Not recorded (INGEST_RPM = **12**, INGEST_CONCURRENCY = **2**).
+
+### Kill test
+
+- Queued: 20. At the kill: queued **8**, running **2**, done **5**, failed **0**.
+- After the new worker: done **pending** + skipped **pending** + failed **pending** = **pending** (must be 20).
+- Documents in the database: **30**, different IDs: **30** (must be equal).
+- The interrupted items came back after **not measured** seconds. Why that long: recovery test not completed.
+- Why nothing was doubled (one sentence, in my own words): Database identity constraints and persistent ingestion tracking are designed to prevent duplicate records.
+
+### Dead-letter list
+
+| Stage (parse / extract / download / gave up) | Items | What I did |
+|---|---|---|
+| parse | 2 unique PDFs (4 entries across attempts) | Retried both; identified missing text layers as the cause |
+| extract | 0 | All 30 extracted records completed |
+| download | 0 confirmed | No confirmed download failures |
+| gave up | 0 confirmed | No separate entries confirmed |
+
+### Live ingestion
+
+- UdyamGuide on Render: **0 of 5 verified**; **0 verified** failed. Production returned 404 because the deployed commit does not include the ingestion router.
+- A request without the token gets status **404** on the current deployment because the route is not deployed.
+
+### Week 2 against Monday's estimate
+
+- docs/CAPACITY.md said: **271 pages, 121,404 tokens**. docs/INGEST_REPORT.md says: **488 pages, 248,313 tokens**.
+- The difference, and why: **217 additional pages (+80.1%)** and **126,909 additional estimated tokens (+104.5%)**, due to corpus expansion and additional ingested documents.
+
+### One thing that went wrong today, and how I fixed it
+
+The ingestion CLI initially could not connect because the API server was not running. I started FastAPI using the application factory command and verified the local health endpoint returned `status=ok`. I also identified that Render was running an older commit without the ingestion router, so the D10 implementation needs to be deployed before live ingestion can be verified.
