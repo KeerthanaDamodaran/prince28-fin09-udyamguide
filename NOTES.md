@@ -755,3 +755,35 @@ One thing that went wrong today, and how I fixed it
 Fixed chunking split meaningful content such as PMEGP application forms and MSMED Act provisions across arbitrary boundaries. Structure chunking also generated tiny fragments from empty references sections.
 
 I compared both strategies using chunk_stats.py and --spot 5, inspected the problematic chunks, and selected structure chunking as the preferred strategy because it preserves document hierarchy and meaningful content. The tiny reference fragments have been identified but still need a cleanup rule.
+
+### D11 · Production verification
+
+I ran the structure chunking script against the Neon PostgreSQL database.
+
+Command:
+
+`uv run python scripts/chunk_corpus.py --strategy structure`
+
+Results:
+
+| Metric | Result |
+|---|---:|
+| Documents processed | 31 |
+| Non-parent chunks | 1,394 |
+| Parent chunks | 158 |
+| Total stored rows | 1,552 |
+| Text chunks | 1,250 |
+| Table chunks | 110 |
+| List chunks | 19 |
+| Code chunks | 15 |
+| Missing page numbers | 0 |
+| Chunks with section paths | 1,498 |
+| Empty section paths | 54 |
+
+Section-path coverage: 96.52%.
+
+All chunks have page numbers. Most chunks also have section paths stored in the `headings` field. The 54 empty paths need further investigation. The MSMED Act, 2006 document (document ID 50) accounts for 35 of these because its legal section headings were not detected by the current heading extractor.
+
+The remaining 19 empty paths occur in other documents and have not yet been individually investigated.
+
+Parent chunks are stored separately and excluded from the script's reported non-parent chunk count. This explains the difference between 1,394 chunks reported by the script and 1,552 rows in the database.
