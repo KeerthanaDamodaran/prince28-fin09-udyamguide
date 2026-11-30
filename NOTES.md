@@ -628,36 +628,57 @@ Ruff also reported a formatting issue in `doc_meta.py`. I identified the require
 
 ### D10 · Queue and worker
 
-- First run: **15 documents** queued. At approximately **46 seconds**: queued **8**, running **2**, done **5**, skipped **0**, failed **0**. Final result: done **14**, skipped **0**, failed **1**; **235 pages** processed.
-- Pace: Not recorded (INGEST_RPM = **12**, INGEST_CONCURRENCY = **2**).
+- First run: **15 documents** queued. At approximately **46 seconds**: queued **8**, running **2**, done **5**, skipped **0**, failed **0**.
+- Final result: done **14**, skipped **0**, failed **1**; **235 pages** processed.
+- Pace: Not recorded (`INGEST_RPM = 12`, `INGEST_CONCURRENCY = 2`).
 
 ### Kill test
 
-- Queued: 20. At the kill: queued **8**, running **2**, done **5**, failed **0**.
-- After the new worker: done **pending** + skipped **pending** + failed **pending** = **pending** (must be 20).
-- Documents in the database: **30**, different IDs: **30** (must be equal).
-- The interrupted items came back after **not measured** seconds. Why that long: recovery test not completed.
-- Why nothing was doubled (one sentence, in my own words): Database identity constraints and persistent ingestion tracking are designed to prevent duplicate records.
+- Initial batch: **20 documents** queued. At the observed interruption point: queued **8**, running **2**, done **5**, failed **0**.
+- The CLI watcher was stopped separately from the worker. The actual worker interruption test was performed on a subsequent batch.
+- Actual interruption test job: `35cdd8ad6674447882160efc68d130d8`.
+- At the interruption, item **28** was running with `attempts=1`.
+- After restarting the worker, ARQ retried items **26** and **28**. Both completed successfully with `attempts=2`.
+- Final result for this second job: **11 done + 0 skipped + 1 failed = 12 items**. This job contained 12 items, not 20.
+- Worker startup reported `0 unfinished item(s) put back into the queue`. The retries were handled by ARQ after restart; the startup recovery hook was not shown requeuing unfinished items.
+- Database check on Nov 30: **50 documents**, **50 distinct external IDs**. An earlier Nov 29 report recorded 30 documents and 30 distinct IDs.
+- Why nothing was doubled: The ingestion planner checks known source IDs and uses content hashes to identify duplicate content before ingestion.
 
 ### Dead-letter list
 
 | Stage (parse / extract / download / gave up) | Items | What I did |
 |---|---|---|
-| parse | 2 unique PDFs (4 entries across attempts) | Retried both; identified missing text layers as the cause |
-| extract | 0 | All 30 extracted records completed |
-| download | 0 confirmed | No confirmed download failures |
-| gave up | 0 confirmed | No separate entries confirmed |
+| Parse | 2 unique PDFs (4 entries across attempts in the earlier report) | Identified missing text layers as the cause; both PDFs require OCR |
+| Extract | 0 failed | All 30 extracted records in the Nov 29 report completed |
+| Download | 2 on Render | Identified `robots.txt` restrictions for items 36 and 37 |
+| Gave up | No separate entries confirmed | No additional entries confirmed |
+
+Parse failures identified:
+- NSSH Guidelines PDF: `no_text_layer`, 0 characters extracted from 7 pages.
+- MSME Samadhaan Guidelines PDF: `no_text_layer`, 53 characters extracted from 3 pages.
 
 ### Live ingestion
 
-- UdyamGuide on Render: **0 of 5 verified**; **0 verified** failed. Production returned 404 because the deployed commit does not include the ingestion router.
-- A request without the token gets status **404** on the current deployment because the route is not deployed.
+- UdyamGuide on Render: **3 of 5 documents done, 2 failed**.
+- Items **35, 38 and 39** completed successfully.
+- Items **36 and 37** failed because their source websites blocked automated downloads through `robots.txt`. Both had 1 attempt.
+- Render worker successfully connected to Redis:
+  - Redis version: `7.2.4`
+  - Worker started at `2026-11-30 04:42:11 UTC`.
+  - Worker ready at `2026-11-30 04:42:12 UTC`.
+  - Health log at `2026-11-30 05:42:12 UTC`: `j_complete=5`, `j_failed=0`, `j_retried=0`, `j_ongoing=0`, `queued=0`.
+- Earlier logs showed two Redis connection errors attempting to connect to `localhost:6379`. A later worker startup successfully connected to Redis.
+- A POST request to `/v1/ingest` without the `X-Admin-Token` header returned **HTTP 401 Unauthorized**, confirming that the endpoint is protected.
 
 ### Week 2 against Monday's estimate
 
-- docs/CAPACITY.md said: **271 pages, 121,404 tokens**. docs/INGEST_REPORT.md says: **488 pages, 248,313 tokens**.
-- The difference, and why: **217 additional pages (+80.1%)** and **126,909 additional estimated tokens (+104.5%)**, due to corpus expansion and additional ingested documents.
+- `docs/CAPACITY.md` (Nov 27) estimated **271 pages** and **121,404 tokens**.
+- `docs/INGEST_REPORT.md` (Nov 29) recorded **488 pages** and **248,313 tokens**.
+- Difference: **217 additional pages (+80.1%)** and **126,909 additional estimated tokens (+104.5%)**.
+- The increase happened because the corpus expanded beyond the initial 17-file measurement as more documents were ingested.
 
 ### One thing that went wrong today, and how I fixed it
 
-The ingestion CLI initially could not connect because the API server was not running. I started FastAPI using the application factory command and verified the local health endpoint returned `status=ok`. I also identified that Render was running an older commit without the ingestion router, so the D10 implementation needs to be deployed before live ingestion can be verified.
+The ingestion CLI initially could not connect because the API server was not running. I started FastAPI using the application factory command and verified that the local health endpoint returned `status=ok`. I also investigated Redis connection errors on Render. The later worker startup confirmed a successful Redis connection. During the worker interruption test, ARQ retried interrupted items 26 and 28, and both completed successfully on their second attempts.
+
+The two Render download failures were caused by source websites blocking automated access through `robots.txt`, not by a worker or Redis failure.
