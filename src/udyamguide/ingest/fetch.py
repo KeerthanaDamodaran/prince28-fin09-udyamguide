@@ -224,8 +224,43 @@ def make_client(max_concurrency: int = 4) -> httpx.AsyncClient:
     )
 
 
+# async def _download(client: httpx.AsyncClient, src: Source, root: Path, raw_dir: Path) -> dict:
+#     """One attempt. Streams to <name>.part, renames when complete, returns the manifest fields."""
+#     async with client.stream("GET", src.url) as response:
+#         if response.status_code != 200:
+#             raise DownloadError(
+#                 f"HTTP {response.status_code}",
+#                 code=response.status_code,
+#                 retry_after=retry_after_seconds(response.headers.get("Retry-After")),
+#             )
+#         content_type = response.headers.get("Content-Type", "")
+#         name = file_stem(src.url) + pick_ext(src.url, content_type)
+#         target = raw_dir / slug(src.source) / name
+#         target.parent.mkdir(parents=True, exist_ok=True)
+#         part = target.with_name(name + ".part")
+#         digest, size = hashlib.sha256(), 0
+#         try:
+#             with part.open("wb") as handle:  # small blocking writes are fine at this scale
+#                 async for chunk in response.aiter_bytes():
+#                     size += len(chunk)
+#                     if size > MAX_BYTES:
+#                         raise DownloadError(f"larger than {MAX_BYTES // 2**20} MB")
+#                     digest.update(chunk)
+#                     handle.write(chunk)
+#             part.replace(target)  # atomic: the final name appears only when the file is whole
+#         finally:
+#             part.unlink(missing_ok=True)
+#     return {
+#         "path": target.relative_to(root).as_posix(),
+#         "bytes": size,
+#         "sha256": digest.hexdigest(),
+#         "content_type": content_type.split(";")[0].strip(),
+#         "http_status": 200,
+#     }
+
+
 async def _download(client: httpx.AsyncClient, src: Source, root: Path, raw_dir: Path) -> dict:
-    """One attempt. Streams to <name>.part, renames when complete, returns the manifest fields."""
+    """One attempt. Streams to <name>.part, validates the payload, then renames."""
     async with client.stream("GET", src.url) as response:
         if response.status_code != 200:
             raise DownloadError(
@@ -233,28 +268,50 @@ async def _download(client: httpx.AsyncClient, src: Source, root: Path, raw_dir:
                 code=response.status_code,
                 retry_after=retry_after_seconds(response.headers.get("Retry-After")),
             )
+
         content_type = response.headers.get("Content-Type", "")
+        media_type = content_type.split(";")[0].strip().lower()
+
+        expects_pdf = (
+            urlsplit(src.url).path.lower().endswith(".pdf") or media_type == "application/pdf"
+        )
+
         name = file_stem(src.url) + pick_ext(src.url, content_type)
         target = raw_dir / slug(src.source) / name
         target.parent.mkdir(parents=True, exist_ok=True)
         part = target.with_name(name + ".part")
+
         digest, size = hashlib.sha256(), 0
+        prefix = bytearray()
+
         try:
-            with part.open("wb") as handle:  # small blocking writes are fine at this scale
+            with part.open("wb") as handle:
                 async for chunk in response.aiter_bytes():
+                    if len(prefix) < 5:
+                        prefix.extend(chunk[: 5 - len(prefix)])
+
                     size += len(chunk)
                     if size > MAX_BYTES:
                         raise DownloadError(f"larger than {MAX_BYTES // 2**20} MB")
+
                     digest.update(chunk)
                     handle.write(chunk)
-            part.replace(target)  # atomic: the final name appears only when the file is whole
+
+            if expects_pdf and not prefix.startswith(b"%PDF-"):
+                raise DownloadError(
+                    "Expected a PDF, but response does not start with %PDF-",
+                    code=200,
+                )
+
+            part.replace(target)
         finally:
             part.unlink(missing_ok=True)
+
     return {
         "path": target.relative_to(root).as_posix(),
         "bytes": size,
         "sha256": digest.hexdigest(),
-        "content_type": content_type.split(";")[0].strip(),
+        "content_type": media_type,
         "http_status": 200,
     }
 

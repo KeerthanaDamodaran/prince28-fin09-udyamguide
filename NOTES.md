@@ -250,7 +250,7 @@ The CGTMSE sitemap was malformed and couldn't be parsed. Instead of repeatedly r
 - Pages extracted by text parsers: 240
 - Additional pages recovered through OCR: 7
 - Total successfully processed pages: 247
-
+<!-- parsers:start -->
 ## 2. Parser Comparison
 
 Compared PyMuPDF and pypdf on all 11 PDFs available in the local MSME corpus.
@@ -268,6 +268,8 @@ Compared PyMuPDF and pypdf on all 11 PDFs available in the local MSME corpus.
 | NSSH text-readable copy | 28 | 56900 | 55810 | 0 | Both OK |
 | NSSH scanned copy | — | — | — | — | Both failed: no_text_layer |
 | ZED guidelines | 32 | 44785 | 43159 | 9 | Both OK |
+
+<!-- parsers:start -->
 
 ### Results
 
@@ -682,3 +684,74 @@ Parse failures identified:
 The ingestion CLI initially could not connect because the API server was not running. I started FastAPI using the application factory command and verified that the local health endpoint returned `status=ok`. I also investigated Redis connection errors on Render. The later worker startup confirmed a successful Redis connection. During the worker interruption test, ARQ retried interrupted items 26 and 28, and both completed successfully on their second attempts.
 
 The two Render download failures were caused by source websites blocking automated access through `robots.txt`, not by a worker or Redis failure.
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 30 | 30 |
+| Chunks | 743 | 1,335 |
+| Parents (bigger context) | 0 | 156 |
+| Tokens in all chunks | 289,837 | 247,177 |
+| Smallest | 79 | 1 |
+| 10% are below | 392 | 15 |
+| Median | 398 | 133 |
+| 90% are below | 399 | 387 |
+| Largest | 400 | 4,436 |
+| Tiny (under 20 tokens) | 0 | 178 |
+| Over the limit | 0 | 86 |
+| Exact duplicates | 1 | 15 |
+| Document with most chunks | CREDIT GUARANTEE FUND SCHEME FOR MICRO A (11%) | PM Vishwakarma (13%) |
+| of kind `code` | 0 | 15 |
+| of kind `list` | 0 | 19 |
+| of kind `table` | 0 | 109 |
+| of kind `text` | 743 | 1,192 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49                                0
+      50-99                                6
+    100-199                                9
+    200-299                                5
+    300-399 ############################## 719
+    400-599                                4
+    600-999                                0
+      1000+                                0
+structure
+       0-49 ############################## 351
+      50-99 #################              201
+    100-199 ######################         256
+    200-299 ################               192
+    300-399 #####################          245
+    400-599 ######                         67
+    600-999 #                              15
+      1000+ #                              8
+```
+<!-- chunks:end -->
+
+## D11 · My decision##
+Spot checks (5 per strategy, seed 11)
+#	Strategy	Document, page	Tokens	Makes sense alone?	Problem
+1	structure	Stand Up India Scheme, page 6	4	No	Empty References heading and bullet
+2	structure	Stand Up India Scheme, page 6	16	No	URL reference with an empty bullet
+3	structure	Report No. 10 of 2020, page 1	20	No	Section heading and subsection number without explanation
+4	structure	Report No. 10 of 2020, page 28	75	Yes	Meaningful audit recommendation and explanation
+5	structure	Tamil Nadu MSME document, page 30	151	Yes	Complete SIDCO description and activities list
+6	fixed	PMEGP Guidelines, page 33	398	Partly	Application form and supporting-document list split across chunks
+7	fixed	PMEGP Guidelines, page 33	398	Partly	Continuation of declaration and application form
+8	fixed	CGTMSE website, page 1	399	No	Website navigation and menu content instead of scheme information
+9	fixed	Report No. 10 of 2020, page 17	398	Partly	Audit discussion cut mid-sentence
+10	fixed	MSMED Act, page 5	398	Partly	Statutory provision cut during classification clauses
+
+- The chunk that holds the answer to my question 1 ("What are the current limits for micro, small and medium enterprises?"): Structure chunk not identified in the five random samples; fixed chunk not identified either. I would rather show the model a complete structure chunk containing the classification table, because it preserves the relevant section and context.
+
+- I chose the structure strategy because it generated 1,335 chunks compared with 743 fixed chunks, and my spot checks showed that structure preserved meaningful sections while fixed chunking split forms and statutory provisions mid-content.
+
+- Chunk size: 400 tokens, because it provides a reasonable target for child chunks while allowing complete tables, code blocks and parent chunks to exceed the limit when necessary.
+One thing that went wrong today, and how I fixed it
+Fixed chunking split meaningful content such as PMEGP application forms and MSMED Act provisions across arbitrary boundaries. Structure chunking also generated tiny fragments from empty references sections.
+
+I compared both strategies using chunk_stats.py and --spot 5, inspected the problematic chunks, and selected structure chunking as the preferred strategy because it preserves document hierarchy and meaningful content. The tiny reference fragments have been identified but still need a cleanup rule.

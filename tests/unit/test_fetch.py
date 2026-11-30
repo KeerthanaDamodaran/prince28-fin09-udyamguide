@@ -230,3 +230,56 @@ def test_a_source_without_a_licence_is_refused(tmp_path):
     path.write_text("url,source,licence,title\nhttps://example.org/a.pdf,example,,\n")
     with pytest.raises(ValueError, match="licence"):
         fetch.read_sources(path)
+
+
+async def test_pdf_url_returning_html_is_rejected(tmp_path):
+    async def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(
+            200,
+            text="<html><title>Access denied</title></html>",
+            headers={"Content-Type": "text/html"},
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        counts = await fetch_all(
+            [Source(f"{SITE}/guide.pdf", "Example Docs", "CC BY 4.0")],
+            root=tmp_path,
+            client=client,
+            sleep=lambda _: asyncio.sleep(0),
+            per_host_delay=0,
+        )
+
+    assert counts["failed"] == 1
+    record = manifest(tmp_path)[0]
+    assert record["status"] == "failed"
+    assert "does not start with %PDF-" in record["error"]
+    assert raw_files(tmp_path) == []
+
+
+async def test_valid_pdf_is_downloaded(tmp_path):
+    pdf_bytes = b"%PDF-1.7\nvalid test PDF content"
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(
+            200,
+            content=pdf_bytes,
+            headers={"Content-Type": "application/pdf"},
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        counts = await fetch_all(
+            [Source(f"{SITE}/guide.pdf", "Example Docs", "CC BY 4.0")],
+            root=tmp_path,
+            client=client,
+            sleep=lambda _: asyncio.sleep(0),
+            per_host_delay=0,
+        )
+
+    assert counts["downloaded"] == 1
+    record = manifest(tmp_path)[0]
+    assert record["status"] == "downloaded"
+    assert (tmp_path / record["path"]).read_bytes() == pdf_bytes
