@@ -1,25 +1,74 @@
-url,source,licence,title
-"https://www.cgtmse.in/Default/ViewFile/?id=1743176302611_CGTMSE+-+Scheme+Document+CGS+I_updated+as+on+Apr+1+2025.pdf&path=Page",cgtmse,"Project policy: reuse terms unverified; cite source and date",CGTMSE Scheme Document
-https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/MICRO30072025E.pdf,rbi,"Project policy: reuse terms unverified; cite source and date",RBI MSME FAQ
-https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11060,rbi-master,"Project policy: reuse terms unverified; cite source and date",RBI MSME Master Direction
-https://samadhaan.msme.gov.in/,samadhaan,"Project policy: reuse terms unverified; cite source and date",MSME Samadhaan Portal
-https://www.scsthub.in/sites/default/files/training/NSSH_Guidelines.pdf,scsthub,"Project policy: reuse terms unverified; cite source and date",National SC-ST Hub Guidelines
-https://udyamregistration.gov.in/Important.aspx,udyam,"Project policy: reuse terms unverified; cite source and date",Udyam Registration Information
-https://zed.msme.gov.in/,zed,"Project policy: reuse terms unverified; cite source and date",ZED MSME Portal
-https://www.nimsme.org/news-article/raising-accelerating-msme-performance-ramp-scheme,ramp,"Project policy: reuse terms unverified; cite source and date",RAMP Scheme Overview
-https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11946,rbi-mudra,"Project policy: reuse terms unverified; cite source and date",MUDRA Loan Scheme Guidelines
-https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf,pm-vishwakarma,"Project policy: reuse terms unverified; cite source and date",PM Vishwakarma Scheme Guidelines
-https://msme.gov.in/sites/default/files/PCRSchemeGuidelines.pdf,msme-pcr,Project policy: reuse terms unverified; cite source and date,Performance and Credit Rating Scheme Guidelines
-https://msme.gov.in/sites/default/files/ISEC-Guideline.pdf,msme-isec,Project policy: reuse terms unverified; cite source and date,Interest Subsidy Eligibility Certificate (ISEC) Scheme Guidelines
-https://msme.gov.in/sites/default/files/SFURTI_GUIDELINES_REVISED.pdf,sfurti,Project policy: reuse terms unverified; cite source and date,Revised Scheme of Fund for Regeneration of Traditional Industries (SFURTI) Guidelines
-https://msme.gov.in/sites/default/files/Latest%20guidelines-for-CVY.pdf,coir-cvy,Project policy: reuse terms unverified; cite source and date,Coir Vikas Yojana (CVY) Guidelines
-https://zed.msme.gov.in/uploads/Guideline_Book.pdf,zed-guidelines,Project policy: reuse terms unverified; cite source and date,MSME Sustainable (ZED) Certification Scheme Guidelines 2022
-https://www.dcmsme.gov.in/ESDP-Guidelines-new-01-04-2022.pdf,esdp,"Project policy: reuse terms unverified; cite source and date",Entrepreneurship and Skill Development Programme Guidelines 2022
-https://www.dcmsme.gov.in/schemes/6%20New-MSE-CDP%20Guidelines%20w.e.f%2024%20May%202022%20.pdf,mse-cdp,"Project policy: reuse terms unverified; cite source and date",Micro and Small Enterprises Cluster Development Programme Guidelines 2022
-https://msme.gov.in/sites/default/files/MSME-ASPIRE-FINALBOOK.pdf,aspire,"Project policy: reuse terms unverified; cite source and date",ASPIRE Scheme Guidelines
-https://www.msme.gov.in/sites/default/files/MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf,msme-annual-report,"Project policy: reuse terms unverified; cite source and date",Ministry of MSME Annual Report 2024-25
-https://ramp.msme.gov.in/ramp/pdf-documents/scheme-guidelines/Approved-msme-team-guidelines.pdf,ramp-team,"Project policy: reuse terms unverified; cite source and date",MSME TEAM Initiative Operating Guidelines 2024
-https://prsindia.org/files/bills_acts/acts_parliament/2006/the-micro-small-and-medium-enterprises-development-act-2006.pdf,prs-india,"Project policy: reuse terms unverified; cite source and date",Micro Small and Medium Enterprises Development Act 2006
-https://dkvib.delhi.gov.in/sites/default/files/2022-11/salient-features-of-revised-ppmegp.pdf,pmegp-delhi-copy,"Project policy: reuse terms unverified; cite source and date",PMEGP Revised Scheme Salient Features (Delhi KVIB copy)
-https://www.ricago.co.in/assets/front/base/file/file_management/7028.pdf,ricago,not stated,MSMED Amendment Act 2026 Act 16 of 2026
-https://api.policyindex.ai/demo/egazettes_2026-10-10_dp6g58_277080.pdf,policyindex,not stated,MSMED Amendment Act 2026 Commencement Notification SO 5575(E)
+﻿"url","source","licence","title"
+"https://www.cgtmse.in/Default/ViewFile/?id=1743176302611_CGTMSE+-+Scheme+Document+CGS+I_updated+as+on+Apr+1+2025.pdf&path=Page","cgtmse","Project policy: reuse terms unverified; cite source and date","CGTMSE Scheme Document"
+"https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/MICRO30072025E.pdf","rbi","Project policy: reuse terms unverified; cite source and date","RBI MSME FAQ"
+"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11060","rbi-master","Project policy: reuse terms unverified; cite source and date","RBI MSME Master Direction"
+"https://samadhaan.msme.gov.in/","samadhaan","Project policy: reuse terms unverified; cite source and date","MSME Samadhaan Portal"
+"https://www.scsthub.in/sites/default/files/training/NSSH_Guidelines.pdf","scsthub","Project policy: reuse terms unverified; cite source and date","National SC-ST Hub Guidelines"
+"https://udyamregistration.gov.in/Important.aspx","udyam","Project policy: reuse terms unverified; cite source and date","Udyam Registration Information"
+"https://zed.msme.gov.in/","zed","Project policy: reuse terms unverified; cite source and date","ZED MSME Portal"
+"https://www.nimsme.org/news-article/raising-accelerating-msme-performance-ramp-scheme","ramp","Project policy: reuse terms unverified; cite source and date","RAMP Scheme Overview"
+"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11946","rbi-mudra","Project policy: reuse terms unverified; cite source and date","MUDRA Loan Scheme Guidelines"
+"https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf","pm-vishwakarma","Project policy: reuse terms unverified; cite source and date","PM Vishwakarma Scheme Guidelines"
+"https://msme.gov.in/sites/default/files/PCRSchemeGuidelines.pdf","msme-pcr","Project policy: reuse terms unverified; cite source and date","Performance and Credit Rating Scheme Guidelines"
+"https://msme.gov.in/sites/default/files/ISEC-Guideline.pdf","msme-isec","Project policy: reuse terms unverified; cite source and date","Interest Subsidy Eligibility Certificate (ISEC) Scheme Guidelines"
+"https://msme.gov.in/sites/default/files/SFURTI_GUIDELINES_REVISED.pdf","sfurti","Project policy: reuse terms unverified; cite source and date","Revised Scheme of Fund for Regeneration of Traditional Industries (SFURTI) Guidelines"
+"https://msme.gov.in/sites/default/files/Latest%20guidelines-for-CVY.pdf","coir-cvy","Project policy: reuse terms unverified; cite source and date","Coir Vikas Yojana (CVY) Guidelines"
+"https://zed.msme.gov.in/uploads/Guideline_Book.pdf","zed-guidelines","Project policy: reuse terms unverified; cite source and date","MSME Sustainable (ZED) Certification Scheme Guidelines 2022"
+"https://www.dcmsme.gov.in/ESDP-Guidelines-new-01-04-2022.pdf","esdp","Project policy: reuse terms unverified; cite source and date","Entrepreneurship and Skill Development Programme Guidelines 2022"
+"https://www.dcmsme.gov.in/schemes/6%20New-MSE-CDP%20Guidelines%20w.e.f%2024%20May%202022%20.pdf","mse-cdp","Project policy: reuse terms unverified; cite source and date","Micro and Small Enterprises Cluster Development Programme Guidelines 2022"
+"https://msme.gov.in/sites/default/files/MSME-ASPIRE-FINALBOOK.pdf","aspire","Project policy: reuse terms unverified; cite source and date","ASPIRE Scheme Guidelines"
+"https://www.msme.gov.in/sites/default/files/MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf","msme-annual-report","Project policy: reuse terms unverified; cite source and date","Ministry of MSME Annual Report 2024-25"
+"https://ramp.msme.gov.in/ramp/pdf-documents/scheme-guidelines/Approved-msme-team-guidelines.pdf","ramp-team","Project policy: reuse terms unverified; cite source and date","MSME TEAM Initiative Operating Guidelines 2024"
+"https://prsindia.org/files/bills_acts/acts_parliament/2006/the-micro-small-and-medium-enterprises-development-act-2006.pdf","prs-india","Project policy: reuse terms unverified; cite source and date","Micro Small and Medium Enterprises Development Act 2006"
+"https://dkvib.delhi.gov.in/sites/default/files/2022-11/salient-features-of-revised-ppmegp.pdf","pmegp-delhi-copy","Project policy: reuse terms unverified; cite source and date","PMEGP Revised Scheme Salient Features (Delhi KVIB copy)"
+"https://www.ricago.co.in/assets/front/base/file/file_management/7028.pdf","ricago","not stated","MSMED Amendment Act 2026 Act 16 of 2026"
+"https://api.policyindex.ai/demo/egazettes_2026-10-10_dp6g58_277080.pdf","policyindex","not stated","MSMED Amendment Act 2026 Commencement Notification SO 5575(E)"
+"https://www.dcmsme.gov.in/NewFAQs01022022.pdf","ppp-faq","Project policy: reuse terms unverified; cite source and date","FAQs on Public Procurement Policy for MSEs Order 2012 (27 Jan 2022)"
+"https://eparlib.nic.in/bitstream/123456789/2970161/1/AS268.pdf","ppp-loksabha","Project policy: reuse terms unverified; cite source and date","Lok Sabha Starred Question 268 on Public Procurement Policy for MSMEs (21 Dec 2023)"
+"https://dfosolan.dcmsme.gov.in/Resource/PPP2012.pdf","ppp-order-2012","Project policy: reuse terms unverified; cite source and date","Public Procurement Policy for MSEs Order 2012 with 2018 Amendment"
+"https://dpe.gov.in/sites/default/files/A-121.pdf","ppp-dpe-om","Project policy: reuse terms unverified; cite source and date","DPE Office Memorandum on Implementation of Public Procurement Policy for MSEs"
+"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224535701.pdf","sui-faq","Project policy: reuse terms unverified; cite source and date","Stand Up India Scheme FAQ (PIB 5 Apr 2022)"
+"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224535601.pdf","sui-factsheet","Project policy: reuse terms unverified; cite source and date","Stand Up India Scheme Factsheet (PIB 5 Apr 2022)"
+"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc202345178201.pdf","sui-explainer","Project policy: reuse terms unverified; cite source and date","Stand Up India Scheme Explainer (PIB 5 Apr 2023)"
+"https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2023/03/2023031676.pdf","pmegp-guidelines-nic","Project policy: reuse terms unverified; cite source and date","Guidelines on PMEGP (government-hosted copy; version to verify)"
+
+"https://msme.gov.in/sites/default/files/MSMED-ACT-2006.pdf","msmed-act-2006","Project policy: reuse terms unverified; cite source and date","Micro Small and Medium Enterprises Development Act 2006"
+"https://msme.gov.in/sites/default/files/MSMED_Act_2006_Rules.pdf","msmed-rules","Project policy: reuse terms unverified; cite source and date","MSMED Act 2006 rules and notifications"
+"https://msme.gov.in/sites/default/files/Udyam-Registration-FAQs.pdf","udyam-faq","Project policy: reuse terms unverified; cite source and date","Udyam Registration FAQs"
+"https://msme.gov.in/sites/default/files/Udyam_Registration_Guidelines.pdf","udyam-guidelines","Project policy: reuse terms unverified; cite source and date","Udyam Registration procedure and guidelines"
+"https://msme.gov.in/sites/default/files/MSE-CDP-Guidelines.pdf","mse-cdp-msme-copy","Project policy: reuse terms unverified; cite source and date","MSE Cluster Development Programme guidelines"
+"https://msme.gov.in/sites/default/files/PMEGP_Guidelines.pdf","pmegp-guidelines-msme","Project policy: reuse terms unverified; cite source and date","PMEGP guidelines Ministry of MSME copy"
+"https://msme.gov.in/sites/default/files/CLCSS_Guidelines.pdf","clcss","Project policy: reuse terms unverified; cite source and date","Credit Linked Capital Subsidy Scheme guidelines"
+"https://msme.gov.in/sites/default/files/SFURTI_Guidelines.pdf","sfurti-msme-copy","Project policy: reuse terms unverified; cite source and date","SFURTI scheme guidelines"
+"https://msme.gov.in/sites/default/files/MSME_Champions_Guidelines.pdf","msme-champions","Project policy: reuse terms unverified; cite source and date","MSME Champions scheme guidelines"
+"https://msme.gov.in/sites/default/files/MSME-SAMBANDH-Guidelines.pdf","msme-sambandh","Project policy: reuse terms unverified; cite source and date","MSME Sambandh public procurement guidelines"
+"https://msme.gov.in/sites/default/files/RAMP_Operational_Guidelines.pdf","ramp-guidelines","Project policy: reuse terms unverified; cite source and date","RAMP programme operational guidelines"
+"https://www.cgtmse.in/Pdf/Operational_Guidelines.pdf","cgtmse-opguidelines","Project policy: reuse terms unverified; cite source and date","CGTMSE operational guidelines"
+"https://www.cgtmse.in/Pdf/FAQ.pdf","cgtmse-faq","Project policy: reuse terms unverified; cite source and date","CGTMSE FAQs"
+"https://www.cgtmse.in/Pdf/Credit_Guarantee_Scheme_Booklet.pdf","cgtmse-booklet","Project policy: reuse terms unverified; cite source and date","CGTMSE credit guarantee scheme booklet"
+"https://samadhaan.msme.gov.in/Docs/MSME_Samadhaan_Guidelines.pdf","samadhaan-guidelines","Project policy: reuse terms unverified; cite source and date","MSME Samadhaan delayed payment portal guidelines"
+"https://samadhaan.msme.gov.in/Docs/MSEFC_Procedure.pdf","samadhaan-msefc","Project policy: reuse terms unverified; cite source and date","MSE Facilitation Council procedure"
+"https://dcmsme.gov.in/Delayed_Payment_FAQ.pdf","delayed-payment-faq","Project policy: reuse terms unverified; cite source and date","FAQs on delayed payments to MSEs under MSMED Act"
+"https://www.tn.gov.in/documents/TN_MSME_Policy_2021.pdf","tn-msme-policy","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Policy 2021"
+"https://msmeonline.tn.gov.in/documents/NEEDS_Guidelines.pdf","tn-needs","Project policy: reuse terms unverified; cite source and date","Tamil Nadu NEEDS scheme guidelines"
+"https://msmeonline.tn.gov.in/documents/UYEGP_Guidelines.pdf","tn-uyegp","Project policy: reuse terms unverified; cite source and date","Tamil Nadu UYEGP scheme guidelines"
+"https://dcmsme.gov.in/old/MSMED2006.pdf","msmed-act-dcmsme","Project policy: reuse terms unverified; cite source and date","MSMED Act 2006 full text (Act No. 27 of 2006; 16 Jun 2006; DC MSME copy)"
+"https://industries.delhi.gov.in/sites/default/files/Industries/generic_multiple_files/25_msmed_act_2006.pdf","msmed-act-delhi","Project policy: reuse terms unverified; cite source and date","MSMED Act 2006 full text with arrangement of sections (Delhi Industries Dept copy)"
+"https://cab.rbi.org.in/docs/Training%20Cards/Credit%20Guarantee%20Fund%20Trust%20for%20Micro%20and%20Small%20Enterprise.pdf","cgtmse-rbi-card","Project policy: reuse terms unverified; cite source and date","CGTMSE training card: guarantee fee and cover (RBI College of Agricultural Banking; Jul 2018)"
+"https://msme1connect.up.gov.in/GovernmentScheme/GovernmentScheme638772911081132505.pdf","cgtmse-up-portal","Project policy: reuse terms unverified; cite source and date","CGTMSE scheme reference page (UP MSME portal; links CGS-I scheme document updated 10 Jan 2023)"
+"https://eparlib.sansad.in/bitstream/123456789/845627/1/17_Public_Accounts_44.pdf","cgtmse-pac-44","Project policy: reuse terms unverified; cite source and date","Public Accounts Committee 44th Report on CGTMSE operations (17th Lok Sabha)"
+"https://cag.gov.in/webroot/uploads/download_audit_report/2020/08%20Chapter%204-of-10-2020-05f809740affa86.90901428.pdf","cgtmse-cag-2020","Project policy: reuse terms unverified; cite source and date","CAG Report No. 10 of 2020 Chapter 4 on the CGTMSE guarantee schemes (2020)"
+"https://www.udyamregistration.gov.in/docs/Udyam_Metadata.pdf","udyam-metadata","Project policy: reuse terms unverified; cite source and date","Udyam Registration metadata document (Ministry of MSME; undated)"
+"https://website.rbi.org.in/documents/87730/39710850/74MC75aa639b0a5c4e628263f4b60a169cef.pdf","rbi-msme-master-circular","Project policy: reuse terms unverified; cite source and date","RBI master circular on MSME lending and MSMED Act definitions (undated in source)"
+"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026514869801.pdf","pib-msme-2026-may","Project policy: reuse terms unverified; cite source and date","PIB document on MSMED Act payment protection and SAMADHAAN portal (PIB May 2026)"
+"https://api.sci.gov.in/supremecourt/2019/26106/26106_2019_12_1505_35076_Judgement_19-Apr-2022.pdf","sc-msmed-s19","Project policy: reuse terms unverified; cite source and date","Supreme Court judgment on 75 percent pre-deposit under Section 19 MSMED Act (19 Apr 2022)"
+"https://www.tansidco.tn.gov.in/pdf/Policy_Notes/msme_policy_2021.pdf","tn-msme-policy-2021","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Policy 2021 (MSME Dept; TANSIDCO copy)"
+"https://tn.gov.in/rti/msme/msme_e_pn_2024_25.pdf","tn-msme-pn-2024-25","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department Policy Note 2024-25 (AABCS; NEEDS; UYEGP)"
+"https://www.msmetamilnadu.tn.gov.in/pdf/Policy-Note-2019-2020-english.pdf","tn-msme-pn-2019-20","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department Policy Note 2019-2020 (UYEGP; NEEDS)"
+"https://www.msmetamilnadu.tn.gov.in/pdf/citi-english.pdf","tn-msme-citizen-charter","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department citizen's charter of schemes and incentives (undated)"
+"https://www.msmetamilnadu.tn.gov.in/pdf/RTI.pdf","tn-msme-rti-handbook","Project policy: reuse terms unverified; cite source and date","Tamil Nadu IC&DIC RTI handbook 2021 (schemes and functions)"
+"https://cms.tn.gov.in/cms_migrated/document/docfiles/msme_e_cc_2018_19.pdf","tn-msme-cc-2018-19","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department citizen's charter 2018-19"
+"https://kygcms.tn.gov.in/cms_migrated/document/docfiles/msme_e_cc_2016_17.pdf","tn-msme-cc-2016-17","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department citizen's charter 2016-17"
+"https://kygcms.tn.gov.in/cms_migrated/document/GO/msme_e_2018.pdf","tn-needs-go-2018","Project policy: reuse terms unverified; cite source and date","Tamil Nadu G.O. modifying NEEDS norms and guidelines (2018; original G.O. Ms. No. 49 of 29 Oct 2012)"
+"https://cms.tn.gov.in/cms_migrated/document/docfiles/msme_e_pb_2016_17.pdf","tn-msme-pb-2016-17","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Department performance budget 2016-17"
+"https://www.cgijaffna.gov.in/uploads/pdf/MSME.pdf","tn-msme-investment","Project policy: reuse terms unverified; cite source and date","Tamil Nadu MSME Dept presentation on investment opportunities and schemes (undated)"
