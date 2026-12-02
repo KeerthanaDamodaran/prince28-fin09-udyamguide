@@ -787,3 +787,62 @@ All chunks have page numbers. Most chunks also have section paths stored in the 
 The remaining 19 empty paths occur in other documents and have not yet been individually investigated.
 
 Parent chunks are stored separately and excluded from the script's reported non-parent chunk count. This explains the difference between 1,394 chunks reported by the script and 1,552 rows in the database.
+
+### Chunk-size experiment: Third size (250 tokens)
+
+**Strategy:** `structure`
+
+**Command:**
+```powershell
+uv run python scripts/chunk_corpus.py --strategy structure --rebuild --tokens 250
+```
+
+**Results (excluding parent chunks):**
+
+| Metric | Result |
+|---|---:|
+| Total chunks | 1,728 |
+| Average tokens | 146 |
+| Median tokens | 133 |
+| Chunks over 250 tokens | 159 |
+| Minimum tokens | 1 |
+| Maximum tokens | 4,436 |
+
+**Observations:**
+- The median chunk size is 133 tokens.
+- 159 chunks (9.2%) exceed the 250-token target.
+- The maximum of 4,436 tokens indicates that some unusually large chunks need investigation.
+- Parent chunks are excluded from these statistics.
+
+### Corpus scope decision: Release notes
+
+**Decision: Exclude release notes from the UdyamGuide demo corpus.**
+
+The release-notes document contributes approximately 44% of all chunks, despite being relevant to almost none of the demo questions.
+
+Keeping it would disproportionately occupy the retrieval index and embedding resources with low-value content.
+
+The demo corpus should prioritize authoritative MSME documents, including government schemes, loan guidelines, regulations and delayed-payment protections.
+
+The original source will be retained in the source archive. Only its inclusion in the searchable corpus is excluded.
+
+**Reason:** Improve retrieval relevance, reduce unnecessary chunks and keep the demo focused on MSME owners' actual questions.
+
+**This is an intentional corpus-scope decision, not a chunking bug.**
+
+### Table question spot check — Structure strategy
+
+**Evaluation question:** What are the current limits for micro, small and medium enterprises?
+
+**Source:** FREQUENTLY ASKED QUESTIONS, page 1
+**Document ID:** 39
+**Chunk ID:** 1560
+**Chunk size:** 196 tokens
+
+**Observation:**
+- All three enterprise classifications (micro, small and medium) are present in the same chunk.
+- Their investment and turnover limits are preserved with their labels.
+- The question and its supporting context are also included.
+- The source uses numbered statements rather than a conventional table.
+
+**Result:** PASS — the relevant answer context is preserved in one chunk using the structure strategy.
